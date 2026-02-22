@@ -1,19 +1,16 @@
 import type { MetadataRoute } from "next"
 
 export default function robots(): MetadataRoute.Robots {
+  const baseUrl = "https://imakepdfsite.com"
+
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/dashboard/", "/auth/"],
-      },
-      {
-        userAgent: "Googlebot",
-        allow: "/",
-        disallow: ["/api/", "/dashboard/", "/auth/"],
+        disallow: ["/api/", "/private/"],
       },
     ],
-    sitemap: "https://imakepdf.site/sitemap.xml",
+    sitemap: `${baseUrl}/sitemap.xml`,
   }
 }
